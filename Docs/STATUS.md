@@ -15,8 +15,8 @@
 | Core 계약 시험 | Design, UI, QA, Marketing 통과. Audio는 45개 중 2개 실패 (ECO-013) |
 | 바로 이어지는 흐름 | Design → UI, Development, Audio, QA |
 | 값을 다시 넣어야 이어지는 흐름 | Research → Design, Development → Marketing(빌드 폴더의 경로를 넘긴다) |
-| 맵, 화면, 소리 → 게임 | Starter Kit 3종(3D 액션, 방치형, 로그라이트)에서 넣기, Unity 시험, Windows 빌드, 실행 화면까지 확인. 맵은 3D 액션만 받는다. 2D 액션과 물리는 확인 중 |
-| 빈 폴더에 전체 설치 (`setup.ps1`) | 11곳 설치, 공개본에서 스튜디오 자체 시험 통과. 이 컴퓨터의 다른 폴더에서만 했다 |
+| 맵, 화면, 소리 → 게임 | Starter Kit 5종 모두에서 넣기, Unity 시험, Windows 빌드, 실행 화면까지 확인. 맵은 3D 액션만 받는다. |
+| 빈 폴더에 전체 설치 (`setup.ps1`) | 11곳 설치, 공개본에서 스튜디오 자체 시험 통과. GitHub에서 로그인 없이 받아 설치하는 것도 확인. 프로그램이 이미 있는 같은 컴퓨터에서만 했다 |
 | 한국어 요청 → Orchestrator → 스튜디오 4곳 → 파일 83개 | 끝까지 실행. Orchestrator 자신의 판정은 `INCOMPLETE` |
 | Starter Kit 게임: Unity 시험 → 웹 빌드 → QA 검사 → 촬영 → 하이라이트 | Core를 거쳐 끝까지 통과. 영상에서 구슬이 떨어지고 점수가 오르는 것을 눈으로 확인했다. QA는 파일만 검사하고 `WARNING`을 냈다 (ECO-021) |
 

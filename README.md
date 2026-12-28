@@ -22,7 +22,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 새로 엽니다. `setup.ps1`은 빠진 프로그램(Unity, Blender 등)을 물어본 뒤 설치하고, 스튜디오 11곳을 내려받아 준비하고, 사람이 할 일(Unity 라이선스, Claude 로그인)을 끝에 알려 줍니다. 여러 번 실행해도 됩니다.
 
-확인: `.\ecosystem.ps1 doctor` (약 1분). 자세한 내용과 문제 해결은 [설치 안내](Docs/INSTALL.md)에 있습니다.
+확인: `.\ecosystem.ps1 doctor` (약 1분). 문제로 `Master Orchestrator: Development` 하나만 나오면 정상이고, 이때도 맨 위에는 `ok: False`라고 나옵니다. 자세한 내용과 문제 해결은 [설치 안내](Docs/INSTALL.md)에 있습니다.
 
 ## 2. 첫 게임 만들기 (무료, 약 15분)
 
@@ -52,6 +52,8 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 ![만든 맵, UI Studio의 화면, Audio Studio의 소리가 들어간 Action3D 게임](Docs/images/first-game.png)
 
 위 그림은 이렇게 만든 Windows 게임의 실제 화면입니다. 캐릭터는 임시 도형이고, `art`로 만든 모델로 바꾸는 것은 그다음 일입니다.
+
+결과에 `맞는 소리가 없는 사건`이나 `게임이 주지 않는 값` 같은 `warnings`가 나와도 계속하면 됩니다. 그 소리나 숫자만 빠집니다. 명령이 실패하면 `ok: false`나 오류가 나옵니다.
 
 `--seed`를 바꾸면 다른 맵이, `--input`의 설명을 바꾸면 다른 소리가 나옵니다. 조작: WASD 이동, 마우스 시점, 왼쪽 버튼 공격, 오른쪽 버튼 기술, Shift 회피, Space 점프.
 
