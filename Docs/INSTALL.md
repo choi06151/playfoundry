@@ -30,7 +30,7 @@ Set-ExecutionPolicy -Scope Process Bypass       # 이 창에서만 스크립트�
 | `.\setup.ps1 --install-tools` | 프로그램을 묻지 않고 설치한다 |
 | `.\setup.ps1 --voice` | 음성과 소리 검색 모델도 받는다 (약 560MB) |
 | `.\setup.ps1 --only art audio` | 일부만 설치한다. Core는 항상 포함된다 |
-| `.\setup.ps1 --update` | 새 버전을 받는다. 커밋하지 않은 변경이 있는 스튜디오는 건너뛰고 알려 준다 |
+| `.\setup.ps1 --update` | 이 저장소와 스튜디오의 새 버전을 받는다. 만든 게임과 직접 고친 파일은 그대로 두고, 새 버전이 같은 파일을 바꾸면 그 스튜디오만 건너뛰고 알려 준다 |
 
 여러 번 실행해도 된다. 끝난 일은 건너뛰고, 이미 있는 폴더, 설정, 데이터베이스는 고치지 않는다.
 

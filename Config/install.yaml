@@ -2,6 +2,7 @@
 # 스튜디오들은 서로를 옆 폴더의 이름으로 찾는다. folder를 바꾸면 각 스튜디오의 설정도 고쳐야 한다.
 
 # command: 이 스튜디오의 명령줄 프로그램 (.\studio.ps1 <이름> ...). python은 그 스튜디오의 것이고, 없으면 PATH의 것
+# records: 도구가 시험 결과를 적는 파일. --update 때 되돌리고 새 버전의 것을 받는다. 사람이 고친 파일은 여기에 넣지 않는다
 # 저장소 주소는 이 저장소의 origin과 같은 곳에서 찾는다 (예: https://github.com/<계정>/<repo>.git). 다르면 --source로 준다.
 studios:
   core:         {repo: playfoundry-core,         folder: 코어 파이프라인, command: [python, -m, gamestudio.cli]}
@@ -9,7 +10,7 @@ studios:
   design:       {repo: playfoundry-design,       folder: 게임 디자인 파이프라인, command: [python, -m, designstudio.interfaces.cli], core_options: {env: {DESIGNSTUDIO_DB: "{core_workspace}/studios/design/design.db"}}}
   art:          {repo: playfoundry-art,          folder: AI 애셋 생성 파이프라인, command: [python, -m, artstudio]}
   world:        {repo: playfoundry-world,        folder: 레벨 디자인 생성용 파이프 라인, command: [src/WorldStudio.Cli/bin/Debug/net10.0/worldstudio.exe]}
-  development:  {repo: playfoundry-development,  folder: 게임 개발 파이프라인, command: [python, -m, devstudio.cli]}
+  development:  {repo: playfoundry-development,  folder: 게임 개발 파이프라인, command: [python, -m, devstudio.cli], records: [Framework/verification.json]}
   ui:           {repo: playfoundry-ui,           folder: 게임 UI 파이프라인, command: [python, -m, uistudio.cli]}
   audio:        {repo: playfoundry-audio,        folder: AI 오디오 파이프라인, command: [python, -m, audiostudio.cli]}
   qa:           {repo: playfoundry-qa,           folder: AI QA 파이프라인, command: [python, -m, qastudio.cli]}

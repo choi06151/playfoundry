@@ -117,12 +117,16 @@ def fetch(key: str, source: str | None, update: bool) -> dict[str, Any]:
     if folder.is_dir() and any(folder.iterdir()):
         if not update:
             return {"step": step, "status": "kept", "detail": "이미 있어서 그대로 둔다"}
-        if git(folder, "status", "--porcelain", "--untracked-files=no")["stdout"].strip():
-            return {"step": step, "status": "kept", "detail": "커밋하지 않은 변경이 있어 새 버전을 받지 않았다", "todo": f"{s['folder']}의 변경을 커밋한 뒤 다시 --update"}
         if not git(folder, "remote")["stdout"].strip():
             return {"step": step, "status": "kept", "detail": "원격 저장소가 없어 새 버전을 받을 곳이 없다"}
-        r = git(folder, "pull", "--ff-only", timeout=1800)
-        return {"step": step, "status": "done" if r["exit_code"] == 0 else "failed", "detail": tail(r["stdout"] if r["exit_code"] == 0 else r["stderr"], 300)}
+        if s.get("records"):                                                  # tools write these; the new version brings its own
+            git(folder, "checkout", "--", *s["records"])
+        r = git(folder, "pull", "--ff-only", timeout=1800)                    # git keeps the user's changes, and refuses if the new version touches the same files
+        if r["exit_code"] == 0:
+            return {"step": step, "status": "done", "detail": tail(r["stdout"], 300)}
+        if "would be overwritten" in r["stderr"]:
+            return {"step": step, "status": "kept", "detail": "새 버전이 직접 고친 파일을 바꾸려 해서 받지 않았다", "todo": f"{s['folder']}: 고친 파일을 다른 곳에 복사하고 되돌린 뒤 다시 --update\n{tail(r['stderr'], 600)}"}
+        return {"step": step, "status": "failed", "detail": tail(r["stderr"], 300)}
     if not source:
         return {"step": step, "status": "failed", "detail": "저장소 주소를 모른다. 이 저장소에 origin이 없으면 --source <주소>가 필요하다"}
     local = Path(source) / s["folder"]                                       # another folder of this computer or a drive works, too

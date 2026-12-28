@@ -13,6 +13,10 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
     Update-SessionPath
     if (-not (Get-Command uv -ErrorAction SilentlyContinue)) { Write-Host "uv를 설치했지만 아직 보이지 않습니다. PowerShell을 새로 열고 다시 실행하세요."; exit 4 }
 }
+if (($args -contains '--update') -and (git -C $PSScriptRoot remote)) {
+    git -C $PSScriptRoot pull --ff-only
+    if ($LASTEXITCODE -ne 0) { Write-Host "이 저장소(master)의 새 버전을 받지 못했습니다. 위의 이유를 확인하세요. 스튜디오는 계속 갱신합니다." }
+}
 $env:ECOSYSTEM_HOME = $PSScriptRoot
 & uv sync --frozen --inexact --quiet --project $PSScriptRoot
 if ($LASTEXITCODE -ne 0) { Write-Host "이 저장소의 Python 환경을 만들지 못했습니다."; exit 1 }

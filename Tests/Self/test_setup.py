@@ -49,8 +49,35 @@ def test_receives_and_can_run_again(new_pc):
     assert d["ok"] and (new_pc / "pc/코어 파이프라인/a.txt").is_file() and (new_pc / "pc/AI 게임 마스터 오케스트레이터 파이프라인/a.txt").is_file()
     (new_pc / "pc/코어 파이프라인/a.txt").write_text("mine", encoding="utf-8")
     again = setup.setup(source=str(new_pc / "source"), only=["orchestrator"], update=True)
-    assert set(status(again).values()) == {"kept", "done"} and (new_pc / "pc/코어 파이프라인/a.txt").read_text(encoding="utf-8") == "mine"
-    assert any("커밋" in t for t in again["todo"])
+    assert again["ok"] and (new_pc / "pc/코어 파이프라인/a.txt").read_text(encoding="utf-8") == "mine"
+
+
+def test_update_keeps_the_users_changes(new_pc):
+    """Any change used to stop the update, and making one game changes a file: nobody would have got a new version."""
+    core, at = new_pc / "source/playfoundry-core", new_pc / "pc/코어 파이프라인"
+    update = lambda: setup.setup(source=str(new_pc / "source"), only=["core"], update=True)
+    commit(core, "b.txt")
+    update()
+    (at / "a.txt").write_text("mine", encoding="utf-8")
+    (at / "game.txt").write_text("my game", encoding="utf-8")
+    commit(core, "b.txt", "2")                                               # another file: the new version comes, the change stays
+    assert status(update())["코어 파이프라인: 받기"] == "done"
+    assert [(at / n).read_text(encoding="utf-8") for n in ("a.txt", "b.txt", "game.txt")] == ["mine", "2", "my game"]
+    commit(core, "a.txt", "3")                                               # the same file: the user decides
+    d = update()
+    assert status(d)["코어 파이프라인: 받기"] == "kept" and (at / "a.txt").read_text(encoding="utf-8") == "mine" and any("a.txt" in t for t in d["todo"])
+
+
+def test_update_takes_the_new_records(new_pc, monkeypatch):
+    """Test results that the tools write into a studio are not the user's changes."""
+    p = setup.plan()
+    p["studios"]["core"] = p["studios"]["core"] | {"records": ["a.txt"]}
+    monkeypatch.setattr(setup, "plan", lambda: p)
+    setup.setup(source=str(new_pc / "source"), only=["core"])
+    (new_pc / "pc/코어 파이프라인/a.txt").write_text("local result", encoding="utf-8")
+    commit(new_pc / "source/playfoundry-core", text="2")
+    d = setup.setup(source=str(new_pc / "source"), only=["core"], update=True)
+    assert d["ok"] and (new_pc / "pc/코어 파이프라인/a.txt").read_text(encoding="utf-8") == "2"
 
 
 def test_update_takes_the_new_version(new_pc):
