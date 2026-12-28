@@ -1,0 +1,17 @@
+id: art-model
+title: Art 3D 모델 제작과 검사 (실제 Blender)
+pipeline: B
+covers: []
+studios: [art]
+slow: true
+note: 펭귄 blueprint가 Art Studio에 없어 이미 있는 검 blueprint로 확인한다
+workflow:
+  name: eco-art-model
+  nodes:
+    - id: asset
+      capability_id: art.generate_model
+      input: {on_visual_pending: warn, asset: {asset_name: Stylized_Sword, asset_type: weapon, dimension: 3D, art_style: stylized fantasy, budget: {triangles: 1500, texture_resolution: 512, lod_count: 1}, export_formats: [FBX, GLB]}}
+    - {id: check, capability_id: art.validate_asset, input: {}, input_artifacts: [{node: asset, role: model, artifact_type: blender_file}]}
+checks:
+  - {node: asset, artifact: model_3d, op: nonempty, why: 실제 모델 파일이 나왔다}
+  - {node: check, path: output.verdict, op: in, value: [PASS, WARNING], why: 기술 검사를 통과했다}

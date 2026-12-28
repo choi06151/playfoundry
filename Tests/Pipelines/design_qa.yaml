@@ -1,0 +1,14 @@
+id: design-qa
+title: Design -> QA 시험 계획
+pipeline: C
+covers: [design>qa]
+studios: [design, qa]
+workflow:
+  name: eco-design-qa
+  nodes:
+    - {id: spec, capability_id: design.create_game_spec, input: {spec: {$fixture: penguin_design.json}}}
+    - {id: plan, capability_id: qa.create_test_plan, input: {}, input_artifacts: [{node: spec, role: spec, artifact_type: design-studio.game_design}]}
+checks:
+  - {node: plan, path: output.requirements, op: nonempty, why: 기획에서 요구사항을 뽑았다}
+  # QA는 시스템을 이름이 아니라 id로 적는다. 그래서 시스템마다 규칙 문장 하나를 찾는다
+  - {node: plan, artifact: qa-studio.test_plan, contains: [각도는 5도에서 80도, 최고 기록을 저장한다, 강화 비용], why: 기획의 시스템 3개의 규칙이 시험 계획에 있다}

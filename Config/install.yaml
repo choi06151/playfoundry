@@ -1,0 +1,39 @@
+# 새 컴퓨터에 전체를 설치할 때 쓰는 목록. 비밀 값은 적지 않는다. 실행: .\setup.ps1
+# 스튜디오들은 서로를 옆 폴더의 이름으로 찾는다. folder를 바꾸면 각 스튜디오의 설정도 고쳐야 한다.
+
+# command: 이 스튜디오의 명령줄 프로그램 (.\studio.ps1 <이름> ...). python은 그 스튜디오의 것이고, 없으면 PATH의 것
+# 저장소 주소는 이 저장소의 origin과 같은 곳에서 찾는다 (예: https://github.com/<계정>/<repo>.git). 다르면 --source로 준다.
+studios:
+  core:         {repo: playfoundry-core,         folder: 코어 파이프라인, command: [python, -m, gamestudio.cli]}
+  research:     {repo: playfoundry-research,     folder: 시장조사용 파이프라인, command: [python, -m, argl.cli]}
+  design:       {repo: playfoundry-design,       folder: 게임 디자인 파이프라인, command: [python, -m, designstudio.interfaces.cli], core_options: {env: {DESIGNSTUDIO_DB: "{core_workspace}/studios/design/design.db"}}}
+  art:          {repo: playfoundry-art,          folder: AI 애셋 생성 파이프라인, command: [python, -m, artstudio]}
+  world:        {repo: playfoundry-world,        folder: 레벨 디자인 생성용 파이프 라인, command: [src/WorldStudio.Cli/bin/Debug/net10.0/worldstudio.exe]}
+  development:  {repo: playfoundry-development,  folder: 게임 개발 파이프라인, command: [python, -m, devstudio.cli]}
+  ui:           {repo: playfoundry-ui,           folder: 게임 UI 파이프라인, command: [python, -m, uistudio.cli]}
+  audio:        {repo: playfoundry-audio,        folder: AI 오디오 파이프라인, command: [python, -m, audiostudio.cli]}
+  qa:           {repo: playfoundry-qa,           folder: AI QA 파이프라인, command: [python, -m, qastudio.cli]}
+  marketing:    {repo: playfoundry-marketing,    folder: AI 마카팅 파이프라인, command: [python, -m, marketingstudio]}
+  orchestrator: {repo: playfoundry-orchestrator, folder: AI 게임 마스터 오케스트레이터 파이프라인, command: [python, -m, gamemaster.cli]}
+
+# uv.lock이 있으면 'uv sync'는 자동으로 한다. 여기에는 그 밖의 일만 적는다. {python} = 그 스튜디오의 Python
+steps:
+  - {studio: research, name: 대시보드 의존성, cwd: Frontend, run: [npm, ci, --no-audit, --no-fund], needs: node}
+  - {studio: research, name: 대시보드 빌드, cwd: Frontend, run: [npm, run, build], needs: node}
+  - {studio: research, name: 시장 자료 DB 만들기, run: ["{python}", -m, argl.cli, init], own_data: {env: ARGL_HOME, default: "~/.argl"}, ascii_home: true, timeout: 1200}
+  - {studio: world, name: 맵 생성기 빌드, run: [dotnet, build, src/WorldStudio.Cli, --nologo, -v, q], needs: dotnet}
+  - {studio: audio, name: 음성 패키지, extra: voice, run: [uv, sync, --frozen, --inexact, --extra, voice]}
+  - {studio: audio, name: 음성 모델 (400 MB), extra: voice, run: ["{python}", -m, audiostudio.cli, models, install, supertonic-3], timeout: 3600}
+  - {studio: audio, name: 소리 검색 모델 (163 MB), extra: voice, run: ["{python}", -m, audiostudio.cli, models, install, clap], timeout: 3600}
+
+# need: required = 없으면 설치를 멈춘다. feature = 없으면 그 기능만 빠진다
+tools:
+  git:     {need: required, winget: Git.Git, why: 저장소 받기}
+  uv:      {need: required, winget: astral-sh.uv, why: Python과 패키지 설치}
+  python:  {need: required, min: "3.12", winget: Python.Python.3.13, why: Master Orchestrator}
+  node:    {need: feature, min: "22", winget: OpenJS.NodeJS.LTS, why: 시장조사 대시보드, 웹 시험}
+  dotnet:  {need: feature, major: 10, winget: Microsoft.DotNet.SDK.10, why: 맵 생성과 QA 시뮬레이션}
+  unity:   {need: feature, exact: 6000.3.22f1, changeset: 1c726e1fb402, modules: [webgl], winget: Unity.UnityHub, why: 게임 제작과 빌드}
+  blender: {need: feature, min: "5.0", winget: BlenderFoundation.Blender, why: 3D 모델과 애니메이션}
+  ffmpeg:  {need: feature, winget: Gyan.FFmpeg, why: 영상과 소리 압축}
+  claude:  {need: feature, winget: Anthropic.ClaudeCode, why: AI 에이전트 (기획, 코드 작성)}

@@ -1,0 +1,37 @@
+{
+ "project_id": "", "title": "Penguin Launch", "genre": ["casual", "physics"], "target_platforms": ["Windows", "WebGL"], "target_markets": ["US", "KR"], "target_engine": "Unity",
+ "team_size": 1, "development_weeks": 3, "hours_per_week": 30, "mechanics": ["upgrade"],
+ "constraints": {"fixture": "Ecosystem Integration이 쓴 시험용 명세. Design Studio의 에이전트가 만든 기획이 아니다"},
+ "vision": {
+  "pitch": "펭귄을 발사해 얼음 위를 가장 멀리 미끄러지게 한다", "player_fantasy": "조금만 더 멀리", "core_fun": "각도와 힘을 맞춰 기록을 깨는 순간",
+  "pillars": [{"id": "one_touch", "name": "한 손가락", "description": "입력은 누르고 떼기뿐이다"}, {"id": "readable_physics", "name": "읽히는 물리", "description": "왜 멀리 갔는지 보인다"}],
+  "players": [{"name": "짧게 노는 사람", "motivation": "기록 갱신", "session_minutes": 5}],
+  "core_loop": [{"id": "aim", "action": "각도를 정한다", "decision": "높이와 속도 중 무엇을 고를까"}, {"id": "launch", "action": "힘을 모아 발사한다"}, {"id": "glide", "action": "날고 미끄러지는 것을 본다"}, {"id": "score", "action": "거리만큼 물고기를 얻는다"}],
+  "meta_loop": [{"id": "buy", "action": "발사대를 강화한다", "decision": "힘과 미끄러짐 중 무엇을 살까"}, {"id": "again", "action": "다시 날린다"}],
+  "not_doing": ["멀티플레이", "결제"]},
+ "systems": [
+  {"id": "launch", "name": "발사", "kind": "player", "purpose": "각도와 힘으로 처음 속도를 정한다", "pillar": "one_touch", "rules": ["각도는 5도에서 80도", "힘은 누른 시간 1.2초에서 최대", "처음 속도 = launch_power * 힘 비율 (m/s)"], "states": ["aim", "charge", "flying", "stopped"],
+   "transitions": [{"source": "aim", "target": "charge", "when": "누른다"}, {"source": "charge", "target": "flying", "when": "뗀다"}, {"source": "flying", "target": "stopped", "when": "속도가 0.2 m/s 아래로 0.5초"}],
+   "acceptance": [{"id": "a1", "given": "각도 45도와 최대 힘", "when": "손을 뗀다", "then": "펭귄이 앞으로 날아간다"}], "edge_cases": ["힘 0에서 떼면 발사하지 않는다"]},
+  {"id": "distance", "name": "거리와 점수", "kind": "progression", "purpose": "멈춘 곳까지의 거리를 잰다", "pillar": "readable_physics", "depends_on": ["launch"], "rules": ["거리 = 멈춘 x - 발사대 x (m)", "최고 기록을 저장한다", "물고기 = 거리 / 10, 내림"],
+   "acceptance": [{"id": "a1", "given": "펭귄이 멈췄다", "when": "결과 화면이 열린다", "then": "거리와 최고 기록이 보인다"}], "edge_cases": ["벽 뒤로 넘어가면 0으로 센다"]},
+  {"id": "upgrades", "name": "발사대 강화", "kind": "upgrade", "purpose": "다음 발사를 더 멀리", "pillar": "readable_physics", "depends_on": ["distance"], "rules": ["강화 비용 = 10 * 1.35^단계 물고기"],
+   "acceptance": [{"id": "a1", "given": "물고기가 비용 이상", "when": "강화를 누른다", "then": "처음 속도가 늘고 물고기가 줄어든다"}], "balance": [{"name": "강화 비용 배수", "path": "growth.upgrades.power.cost_growth", "value": 1.35}]}],
+ "graph": {"nodes": [{"id": "launch", "kind": "system", "label": "발사", "start": true}, {"id": "fish", "kind": "resource", "label": "물고기"}, {"id": "upgrades", "kind": "system", "label": "강화", "start": true}, {"id": "choose", "kind": "decision", "label": "무엇을 살까", "start": true}],
+  "edges": [{"source": "launch", "target": "fish", "kind": "produces"}, {"source": "upgrades", "target": "fish", "kind": "consumes"}, {"source": "upgrades", "target": "launch", "kind": "increases"}, {"source": "choose", "target": "upgrades", "kind": "decides"}]},
+ "simulations": {"growth": {"horizon_minutes": 30, "stats": {"attack": 10, "click_damage": 1}, "players": [{"id": "casual", "clicks_per_s": 1}], "upgrades": [{"id": "power", "cost_base": 10, "cost_growth": 1.35, "effects": [{"stat": "attack", "value": 5}], "tags": ["attack"]}], "stages": {"hp_base": 20, "hp_growth": 1.18, "reward_base": 2, "reward_growth": 1.12}}},
+ "production": {
+  "art_style": "soft low poly", "art_rationale": "작은 화면에서 펭귄이 바로 보인다",
+  "content": [{"id": "slope", "name": "얼음 비탈", "count": 3, "minutes_each": 10, "make_hours_each": 3}],
+  "assets": [{"id": "penguin", "name": "Penguin", "kind": "character", "pipeline": "3D", "description": "둥근 펭귄", "animations": ["Idle", "Jump"], "priority": "must", "phase": "mvp", "hours_each": 8}, {"id": "launcher", "name": "Ice_Launcher", "kind": "prop", "pipeline": "3D", "description": "얼음 발사대", "priority": "must", "phase": "mvp", "hours_each": 4}],
+  "levels": [{"id": "ice_field", "name": "Ice_Field", "map_type": "platformer_2d", "intent": "멀리 미끄러질 수 있는 긴 얼음 길", "dimension": "2D", "camera": "side_view", "theme": "ice", "playtime_minutes": 3, "combat": false}],
+  "player_ability": {"movement_speed": 6, "jump_height": 2},
+  "screens": [{"id": "play", "name": "발사", "purpose": "각도와 힘을 정하고 날린다", "shows": ["각도", "힘", "현재 거리", "최고 기록"], "actions": ["발사", "일시 정지"], "leads_to": ["result"]}, {"id": "result", "name": "결과", "purpose": "기록을 확인하고 다시 한다", "shows": ["거리", "최고 기록", "얻은 물고기"], "actions": ["다시 하기", "강화"], "leads_to": ["play", "upgrade"]}, {"id": "upgrade", "name": "강화", "purpose": "발사대를 강화한다", "shows": ["물고기", "강화 비용"], "actions": ["강화 구매", "돌아가기"], "leads_to": ["play"]}],
+  "onboarding": ["첫 발사에서 손가락 그림으로 누르고 떼기를 보여 준다"],
+  "sounds": [{"id": "launch", "event": "발사", "kind": "sfx", "description": "짧고 통통 튀는 발사음", "priority": "must"}, {"id": "land", "event": "얼음에 부딪힘", "kind": "sfx", "description": "가벼운 얼음 충돌음", "priority": "must"}, {"id": "record", "event": "신기록", "kind": "sfx", "description": "밝은 상승음"}, {"id": "bgm", "event": "플레이", "kind": "music", "description": "가볍고 경쾌한 짧은 반복 음악"}]},
+ "plan": {
+  "features": [{"id": "launch", "name": "발사", "systems": ["launch"], "work": "code", "priority": "must", "release": "prototype", "hours_low": 4, "hours_likely": 6, "hours_high": 10, "value": 5}, {"id": "distance", "name": "거리", "systems": ["distance"], "work": "code", "priority": "must", "release": "prototype", "hours_low": 2, "hours_likely": 3, "hours_high": 5, "depends_on": ["launch"], "value": 5}, {"id": "upgrade", "name": "강화", "systems": ["upgrades"], "work": "code", "priority": "should", "release": "mvp", "hours_low": 4, "hours_likely": 6, "hours_high": 9, "depends_on": ["distance"], "value": 3}, {"id": "art", "name": "그림", "systems": ["launch"], "work": "art", "priority": "must", "release": "mvp", "hours_low": 8, "hours_likely": 12, "hours_high": 20, "value": 4}, {"id": "qa", "name": "시험", "systems": ["launch"], "work": "qa", "priority": "must", "release": "mvp", "hours_low": 4, "hours_likely": 6, "hours_high": 10, "depends_on": ["distance"], "value": 4}],
+  "risks": [{"id": "r1", "risk": "기록이 곧 늘지 않아 지루하다", "probability": 3, "impact": 4, "early_sign": "세 번째 판에서 그만둔다", "mitigation": "강화로 거리를 늘린다"}],
+  "monetization": [{"model": "premium", "fit": 3, "why": "단순하다", "effect_on_balance": "없음", "running_cost": "낮음", "chosen": true}],
+  "prototype": {"question": "각도 맞추기가 다시 하고 싶게 만드나", "build": ["발사", "거리"], "variants": ["강화 없음", "강화 있음"], "measure": ["연속 판 수"], "max_days": 3}}
+}

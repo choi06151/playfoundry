@@ -1,0 +1,15 @@
+# Benchmark 게임 정의 (명세 30~37절). 측정값은 여기에 적지 않는다.
+modes:
+  A: 단일 Agent가 처음부터 직접 개발
+  B: 단일 Agent + Studio 도구
+  C: 사용자가 Studio를 하나씩 직접 실행
+  D: Master Orchestrator가 전체 실행
+  E: 개선된 Orchestrator (D의 문제를 고친 뒤)
+# 비교할 수 있으려면 모든 방식에서 똑같이 재야 한다
+metrics: [제작 시간, 토큰(입력, 출력, cache), 비용, 사용자 개입 횟수, 재시도 횟수, 빌드 성공, 자동 시험 통과, 성능(FPS), 결과물 검사 통과, 사람의 품질 평가]
+suites:
+  - {id: A, alias: physics-casual, title: Physics Casual Game (펭귄 날리기), engine: unity, modes: [A, C, D], needs_studios: [design, development, art, audio, ui, qa], needs_tests: [e2e:orchestrator, "pipeline:kit-game-marketing"], fixture: Tests/Fixtures/penguin_design.json}
+  - {id: B, alias: incremental-web, title: Incremental Web Game, engine: unity webgl, modes: [A, C, D], needs_studios: [design, development, ui, audio, qa], needs_tests: [e2e:orchestrator, "pipeline:kit-game-marketing"]}
+  - {id: C, alias: modular-laser, title: Modular Laser Idle Game, engine: unity, modes: [A, D], needs_studios: [design, development, ui, audio, art, qa], needs_tests: ["benchmark:A"]}
+  - {id: D, alias: boss-rush, title: 3D Boss Rush, engine: unity, modes: [A, D], needs_studios: [design, development, art, world, audio, ui, qa], needs_tests: ["benchmark:A", "pipeline:art-model"]}
+  - {id: E, alias: voxel-roguelite, title: Voxel Exploration Roguelite, engine: unity, modes: [A, D], needs_studios: [design, development, art, world, audio, ui, qa], needs_tests: ["benchmark:A", "handoff:world>development"]}

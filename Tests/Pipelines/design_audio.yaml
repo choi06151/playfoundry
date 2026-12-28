@@ -1,0 +1,18 @@
+id: design-audio
+title: Design -> Audio
+pipeline: D
+covers: [design>audio]
+studios: [design, audio]
+workflow:
+  name: eco-design-audio
+  nodes:
+    - {id: spec, capability_id: design.create_game_spec, input: {spec: {$fixture: penguin_design.json}}}
+    - id: audio
+      capability_id: audio.create_specification
+      input: {engine: unity}
+      input_artifacts: [{node: spec, role: design_spec, artifact_type: game_specification}, {node: spec, role: design_audio, artifact_type: design-studio.audio_requirements}]
+    - {id: set, capability_id: audio.generate_audio_set, input: {creative_qa: false}, input_artifacts: [{node: audio, role: spec, artifact_type: audio-studio.audio_specification}], timeout_seconds: 900}
+    - {id: check, capability_id: audio.validate_package, input: {}, input_artifacts: [{node: set, role: build, artifact_type: audio-studio.build}]}
+checks:
+  - {node: audio, artifact: audio-studio.audio_specification, contains: [launch, land], why: 기획의 소리 요구가 오디오 명세에 있다}
+  - {node: set, artifact: audio-studio.build, op: nonempty, why: 실제 소리 묶음이 나왔다}

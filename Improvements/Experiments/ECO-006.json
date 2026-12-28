@@ -1,0 +1,63 @@
+{
+ "issue_id": "ECO-006",
+ "works_on_copy": true,
+ "linked_tests": [
+  {
+   "test_id": "handoff:design>audio",
+   "before": "failed",
+   "after": "passed",
+   "reason": ""
+  },
+  {
+   "test_id": "handoff:design>audio-needs",
+   "before": "failed",
+   "after": "passed",
+   "reason": ""
+  }
+ ],
+ "newly_broken": [],
+ "studio_tests": {
+  "ok": true,
+  "ran": true,
+  "studio": "audio",
+  "paths": [
+   "Tests/test_interfaces.py"
+  ],
+  "timed_out": false,
+  "summary": "bringing up nodes...\r\nbringing up nodes...\r\n\r\n.........                                                                [100%]"
+ },
+ "edits": [
+  {
+   "studio": "audio",
+   "file": "src/audiostudio/core_bridge.py",
+   "find": "[\"game_spec\", \"data\"]",
+   "replace": "[\"game_spec\", \"game_specification\", \"data\"]",
+   "count": 1
+  },
+  {
+   "studio": "audio",
+   "file": "src/audiostudio/core_bridge.py",
+   "find": "[\"audio_requirements\", \"data\"]",
+   "replace": "[\"audio_requirements\", \"design-studio.audio_requirements\", \"data\"]",
+   "count": 1
+  },
+  {
+   "studio": "audio",
+   "file": "STUDIO_MANIFEST.json",
+   "find": "            \"game_spec\",",
+   "replace": "            \"game_spec\", \"game_specification\",",
+   "count": 1
+  },
+  {
+   "studio": "audio",
+   "file": "STUDIO_MANIFEST.json",
+   "find": "            \"audio_requirements\",",
+   "replace": "            \"audio_requirements\", \"design-studio.audio_requirements\",",
+   "count": 1
+  }
+ ],
+ "run_id": "20261228-112218-repair-ECO-006",
+ "at": "2026-12-28T02:24:28+00:00",
+ "applied_to_studio": false,
+ "next": "원본에 적용하려면 사용자 승인이 필요하다"
+}

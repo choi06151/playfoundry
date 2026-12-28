@@ -1,0 +1,150 @@
+{
+ "ecosystem_release": {
+  "version": "0.2.0",
+  "created_at": "2026-12-28T08:24:47+00:00",
+  "verified": false,
+  "not_verified_because": [
+   "Research Lab: 커밋되지 않은 파일 176개. 이 상태를 다시 만들 수 없다",
+   "Design Studio: 커밋되지 않은 파일 391개. 이 상태를 다시 만들 수 없다",
+   "Art Studio: 커밋되지 않은 파일 1808개. 이 상태를 다시 만들 수 없다",
+   "World & Level Studio: 커밋되지 않은 파일 490개. 이 상태를 다시 만들 수 없다",
+   "Development Studio: 커밋되지 않은 파일 55개. 이 상태를 다시 만들 수 없다",
+   "UI Studio: 커밋되지 않은 파일 314개. 이 상태를 다시 만들 수 없다",
+   "Marketing Studio: 커밋되지 않은 파일 77개. 이 상태를 다시 만들 수 없다",
+   "contract_tests: 실패 11개, 막힘 1개",
+   "integration_tests: 실패 1개, 막힘 0개",
+   "end_to_end_tests: 실패 0개, 막힘 1개",
+   "benchmarks: 실패 0개, 막힘 1개"
+  ],
+  "studios": {
+   "core": {
+    "commit": "5a02a2ffe0b7",
+    "clean": true,
+    "fingerprint": "b901763f8d8a",
+    "tested_fingerprints": [
+     "b901763f8d8a"
+    ]
+   },
+   "research": {
+    "commit": "08aec9f791d5",
+    "clean": false,
+    "fingerprint": "f3230a087231",
+    "tested_fingerprints": [
+     "f3230a087231"
+    ]
+   },
+   "design": {
+    "commit": "36c7835f21fc",
+    "clean": false,
+    "fingerprint": "4e75dd7c3c3b",
+    "tested_fingerprints": [
+     "4e75dd7c3c3b"
+    ]
+   },
+   "art": {
+    "commit": "f515db7f8134",
+    "clean": false,
+    "fingerprint": "41d7bf97c67d",
+    "tested_fingerprints": [
+     "41d7bf97c67d"
+    ]
+   },
+   "world": {
+    "commit": "68566206b76a",
+    "clean": false,
+    "fingerprint": "b5fd626e9553",
+    "tested_fingerprints": [
+     "b5fd626e9553"
+    ]
+   },
+   "development": {
+    "commit": "4568d7fd24ff",
+    "clean": false,
+    "fingerprint": "0e66259e9edd",
+    "tested_fingerprints": [
+     "0e66259e9edd",
+     "f66341cb3441"
+    ]
+   },
+   "ui": {
+    "commit": "534e7b7e1f7f",
+    "clean": false,
+    "fingerprint": "ca27b71c9ca4",
+    "tested_fingerprints": [
+     "265280a9b886",
+     "ca27b71c9ca4"
+    ]
+   },
+   "audio": {
+    "commit": "737941ccbbc1",
+    "clean": true,
+    "fingerprint": "c0a5f92b53fd",
+    "tested_fingerprints": [
+     "900ed76de4a2",
+     "c0a5f92b53fd"
+    ]
+   },
+   "qa": {
+    "commit": "785ec54744a1",
+    "clean": true,
+    "fingerprint": "e12f3c8064e0",
+    "tested_fingerprints": [
+     "e12f3c8064e0",
+     "e3b0c44298fc"
+    ]
+   },
+   "marketing": {
+    "commit": "b3260171dde0",
+    "clean": false,
+    "fingerprint": "a6eba38f25f1",
+    "tested_fingerprints": [
+     "a6eba38f25f1"
+    ]
+   },
+   "orchestrator": {
+    "commit": "d4ea147f5038",
+    "clean": true,
+    "fingerprint": "0a12b176f963",
+    "tested_fingerprints": [
+     "0a12b176f963"
+    ]
+   }
+  },
+  "validation": {
+   "contract_tests": {
+    "passed": 12,
+    "failed": 11,
+    "blocked": 1
+   },
+   "integration_tests": {
+    "passed": 7,
+    "failed": 1,
+    "blocked": 0
+   },
+   "end_to_end_tests": {
+    "passed": 1,
+    "failed": 0,
+    "blocked": 1
+   },
+   "reliability_tests": {
+    "passed": 9,
+    "failed": 0,
+    "blocked": 0
+   },
+   "benchmarks": {
+    "passed": 0,
+    "failed": 0,
+    "blocked": 1
+   }
+  },
+  "readiness": 63.1,
+  "known_issues": [
+   "ECO-002",
+   "ECO-003",
+   "ECO-004",
+   "ECO-007",
+   "ECO-010"
+  ],
+  "rollback": "Studio별 commit으로 되돌린다. clean이 false인 Studio는 되돌릴 commit이 없다"
+ }
+}

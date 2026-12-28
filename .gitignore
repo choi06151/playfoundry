@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+Workspace/
+Logs/
+Config/ecosystem.local.yaml
+.env

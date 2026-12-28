@@ -1,0 +1,28 @@
+# 생태계 설정. 비밀 값은 적지 않는다.
+# 경로를 찾는 순서: 환경 변수(env) -> Config/ecosystem.local.yaml(studios.<이름>.root_path) -> Core의 config/studios.yaml -> projects_root 바로 아래 폴더에서 자동 탐색
+ecosystem: AI Game Ecosystem
+projects_root: ..
+
+limits:
+  min_free_disk_mb: 1500        # 이보다 적으면 시험을 시작하지 않는다. 다른 Studio의 빌드가 같은 디스크를 쓴다
+  engine_free_disk_mb: 6000     # Unity, Unreal을 쓰는 시험의 최소 여유
+  engine_free_memory_mb: 5000   # 엔진 시험을 시작할 때 필요한 여유 메모리. 다른 Unity와 겹치면 컴퓨터가 멈출 수 있다
+  active_minutes: 30            # 이 시간 안에 소스가 바뀌었으면 '개발 중'으로 본다
+
+# reads: 사본 옆에 함께 둘 다른 Studio의 폴더. calls: 명령을 실행하는 다른 Studio. <이름>_ROOT와 <이름>_PYTHON으로 그 Studio의 사본을 알려준다
+# isolation: snapshot = 소스만 Workspace/snapshots에 복사해 그 사본을 실행한다. 원본에 아무것도 쓰지 않는다
+# contract_engine: 계약 시험이 Unity를 켠다. 메모리와 디스크가 모자라면 돌리지 않는다
+# unit: Studio 자체 시험 중 엔진, 유료 AI 없이 도는 것. 사본에서 실행한다
+#            adapter  = Core의 전용 adapter가 출력 폴더를 작업 폴더로 돌린다
+studios:
+  core:         {title: Studio Core,         env: STUDIO_CORE_PATH,         folder: 코어, src: src, unit: [tests/unit, tests/integration, tests/contract, tests/reliability, tests/security]}
+  research:     {title: Research Lab,        env: RESEARCH_STUDIO_PATH,     folder: 시장조사, core_id: research-lab, adapter: research, isolation: adapter, src: Backend, unit: [Tests], unit_env: {ARGL_HOME: "{temp}/eco-argl", ARGL_PG_PORT: "54399"}, unit_cleanup: [-m, argl.cli, stop-db]}
+  design:       {title: Design Studio,       env: DESIGN_STUDIO_PATH,       folder: 게임 디자인, core_id: design-studio, isolation: snapshot, src: src, home_env: DESIGNSTUDIO_HOME, unit: [Tests, --ignore=Tests/browser, --ignore=Tests/integration], contract_setup: {script: Tests/integration/core_contract.py, call: prepare, env: DESIGNSTUDIO_DB}}
+  art:          {title: Art Studio,          env: ART_STUDIO_PATH,          folder: 애셋, core_id: art-studio, adapter: art, isolation: adapter, src: ., unit: [Tests/test_core.py, Tests/test_pixel_direct.py, Tests/test_voxel.py], unit_env: {PYTHONUTF8: "0"}}
+  world:        {title: World & Level Studio, env: WORLD_STUDIO_PATH,       folder: 레벨 디자인, core_id: world-studio, adapter: world, isolation: adapter, src: src, unit_script: Tests/run.sh, unit_timeout: 600}
+  development:  {title: Development Studio,  env: DEVELOPMENT_STUDIO_PATH,  folder: 게임 개발, core_id: development-studio, isolation: snapshot, src: src, home_env: DEVSTUDIO_ROOT, unit: [Tests/python], reads: {design: Schemas}, calls: {ui: DEVSTUDIO_UI, audio: DEVSTUDIO_AUDIO}}
+  ui:           {title: UI Studio,           env: UI_STUDIO_PATH,           folder: 게임 UI, core_id: ui-studio, isolation: snapshot, src: src, home_env: UISTUDIO_HOME, unit: [Tests], contract_engine: true}
+  audio:        {title: Audio Studio,        env: AUDIO_STUDIO_PATH,        folder: 오디오, core_id: audio-studio, isolation: snapshot, src: src, home_env: AUDIOSTUDIO_ROOT, unit: [Tests/test_audio.py, Tests/test_tools.py, Tests/test_services.py, Tests/test_interfaces.py], contract_engine: true}
+  qa:           {title: QA Studio,           env: QA_STUDIO_PATH,           folder: QA, core_id: qa-studio, isolation: snapshot, src: src, home_env: QASTUDIO_HOME, unit: [Tests/unit, Tests/reliability, Tests/integration/test_simulation.py, Tests/integration/test_ci.py, Tests/integration/test_interfaces.py], contract_setup: {script: Tests/contract/run.py, call: bugs_to_retest, folder_env: QASTUDIO_WORKSPACE}}
+  marketing:    {title: Marketing Studio,    env: MARKETING_STUDIO_PATH,    folder: 마카팅|마케팅, core_id: marketing-studio, isolation: snapshot, src: ., unit: [tests]}
+  orchestrator: {title: Master Orchestrator, env: MASTER_ORCHESTRATOR_PATH, folder: 오케스트레이터, core_id: orchestrator, isolation: snapshot, src: ., unittest: tests}

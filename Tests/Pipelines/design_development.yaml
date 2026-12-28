@@ -1,0 +1,17 @@
+id: design-development
+title: Design -> Development (엔진 없이)
+pipeline: E
+covers: [design>development]
+studios: [design, development]
+workflow:
+  name: eco-design-development
+  nodes:
+    - {id: spec, capability_id: design.create_game_spec, input: {spec: {$fixture: penguin_design.json}}}
+    - {id: analyze, capability_id: development.analyze_game_spec, input: {}, input_artifacts: [{node: spec, role: spec, artifact_type: design-studio.game_design}]}
+    - {id: design, capability_id: development.generate_technical_design, input: {project: eco_penguin}, input_artifacts: [{node: spec, role: spec, artifact_type: design-studio.game_design}]}
+checks:
+  - {node: analyze, path: output.systems, op: nonempty, why: 기획의 시스템을 읽었다}
+  # 기술 설계 문서(document)는 시스템 이름을 적지 않는다. 시스템별 작업은 구현 계획(data)에 있다 (ECO-005 수정 시험에서 확인)
+  - {node: design, artifact: data, contains: [발사, 거리와 점수, 발사대 강화], why: 기획의 시스템 3개가 모두 구현 계획에 있다}
+  - {node: design, artifact: document, contains: [Penguin Launch, simulations.growth], why: 기획의 제목과 성장 수치가 기술 설계에 있다}
+  - {node: design, artifact: document, contains: [integrate_ui, integrate_audio], why: 기술 설계가 UI와 Audio Studio를 연결할 수 있다고 적는다 (ECO-014)}

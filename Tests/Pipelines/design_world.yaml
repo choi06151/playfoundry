@@ -1,0 +1,18 @@
+id: design-world
+title: Design -> World
+pipeline: C
+covers: [design>world]
+studios: [design, world]
+note: World의 design 입력은 출처만 기록한다. 레벨 내용은 bridge.extract가 꺼내 넣는다
+workflow:
+  name: eco-design-world
+  nodes:
+    - {id: spec, capability_id: design.create_game_spec, input: {spec: {$fixture: penguin_design.json}}}
+    - {id: level, capability_id: bridge.extract, input: {path: levels.0}, input_artifacts: [{node: spec, role: source, artifact_type: level_specification}]}
+    - {id: map, capability_id: world.generate_map, input: {candidates: 6, level: {$node: level, path: output.data}}, input_artifacts: [{node: spec, role: design, artifact_type: level_specification}]}
+    - {id: qa, capability_id: world.validate_map, input: {}, input_artifacts: [{node: map, role: map, artifact_type: level_specification}]}
+    - {id: play, capability_id: world.run_playtest, input: {}, input_artifacts: [{node: map, role: map, artifact_type: level_specification}]}
+checks:
+  - {node: map, artifact: level_specification, contains: [platformer_2d], why: 기획이 정한 레벨 종류로 만들었다}
+  - {node: qa, path: output.verdict, op: eq, value: PASS, why: 레벨 검사를 통과했다}
+  - {node: play, path: output.verdict, op: eq, value: PASS, why: 모의 플레이로 끝까지 갈 수 있다}

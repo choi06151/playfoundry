@@ -1,0 +1,138 @@
+{
+ "manifest_version": "1.0.0",
+ "studio_id": "integration-bridge",
+ "name": "Ecosystem Integration Bridge",
+ "version": "0.1.0",
+ "description": "이름이 맞지 않는 결과물을 잇는다. 내용은 바꾸지 않는다.",
+ "development_status": "development",
+ "protocols": [
+  "cli"
+ ],
+ "launch": {
+  "adapter": "cli",
+  "executables": {
+   "python": "python"
+  }
+ },
+ "health_check": {
+  "type": "command",
+  "command": [
+   "{exe.python}",
+   "-m",
+   "ecosystem.bridge",
+   "health"
+  ],
+  "timeout_seconds": 30
+ },
+ "required_permissions": [
+  "workspace_write"
+ ],
+ "capabilities": [
+  {
+   "id": "bridge.retype",
+   "name": "결과물 type 맞추기",
+   "description": "Register the same JSON document again under the artifact type that the next studio accepts. Only known pairs; content is checked and never changed.",
+   "version": "0.1.0",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "to_type"
+    ],
+    "properties": {
+     "to_type": {
+      "type": "string"
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "from",
+     "to"
+    ]
+   },
+   "input_artifacts": [
+    {
+     "role": "source",
+     "artifact_types": [],
+     "required": true,
+     "description": "JSON 문서 하나"
+    }
+   ],
+   "produces": [
+    "data",
+    "map_data",
+    "game_specification"
+   ],
+   "side_effects": "workspace_write",
+   "timeout_seconds": 60,
+   "deterministic": true,
+   "execution": {
+    "command": [
+     "{exe.python}",
+     "-m",
+     "ecosystem.bridge",
+     "run",
+     "--request",
+     "{input_file}",
+     "--result",
+     "{result_file}"
+    ],
+    "result": "file",
+    "shape": "job_result"
+   }
+  },
+  {
+   "id": "bridge.extract",
+   "name": "문서에서 값 꺼내기",
+   "description": "Read one value of a JSON artifact, so that a workflow can pass it to the input of the next node. Core workflows can only refer to node outputs.",
+   "version": "0.1.0",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "maxLength": 300
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "required": [
+     "data"
+    ]
+   },
+   "input_artifacts": [
+    {
+     "role": "source",
+     "artifact_types": [],
+     "required": true,
+     "description": "JSON 문서 하나"
+    }
+   ],
+   "produces": [],
+   "side_effects": "read_only",
+   "timeout_seconds": 60,
+   "deterministic": true,
+   "execution": {
+    "command": [
+     "{exe.python}",
+     "-m",
+     "ecosystem.bridge",
+     "run",
+     "--request",
+     "{input_file}",
+     "--result",
+     "{result_file}"
+    ],
+    "result": "file",
+    "shape": "job_result"
+   }
+  }
+ ]
+}

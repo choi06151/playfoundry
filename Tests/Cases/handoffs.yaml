@@ -1,0 +1,18 @@
+# 명세 17절의 데이터 전달. types: 보내는 Studio가 실제로 만드는 결과물 type. to: 받는 기능과 역할. input: 결과물 말고 꼭 필요한 값
+- {id: research>design, from: research, types: [research_data], to: design, capability: null}
+- {id: design>art, from: design, types: [design-studio.asset_requirements], to: art, capability: null}
+- {id: design>world, from: design, types: [level_specification, game_specification], to: world, capability: world.generate_map, role: design}
+- {id: design>development, from: design, types: [design-studio.game_design], to: development, capability: development.analyze_game_spec, role: spec}
+- {id: design>ui, from: design, types: [game_specification], to: ui, capability: ui.create_ui_specification, role: game_spec}
+- {id: design>audio, from: design, types: [game_specification], to: audio, capability: audio.create_specification, role: design_spec}
+- {id: design>audio-needs, from: design, types: [design-studio.audio_requirements], to: audio, capability: audio.create_specification, role: design_audio}
+- {id: art>world, from: art, types: [model_3d], to: world, capability: world.generate_map, role: asset, input: {level: {level_name: Eco_Probe, map_type: dungeon, seed: 3}}, ignored_when_warned: does not put these files}
+- {id: art>development, from: art, types: [model_3d, sprite_sheet], to: development, capability: development.integrate_asset, role: artifact, input: {project: x}}
+- {id: world>development, from: world, types: [level_specification, tilemap], to: development, capability: development.integrate_level, role: level, input: {project: x}}
+- {id: world>audio, from: world, types: [level_specification], to: audio, capability: audio.plan_level, role: map}
+- {id: ui>development, from: ui, types: [ui-studio.ui_spec, ui-studio.unity_bundle], to: development, capability: development.integrate_ui, role: ui, input: {project: x}}
+- {id: audio>development, from: audio, types: [audio-studio.build], to: development, capability: development.integrate_audio, role: audio, input: {project: x}}
+- {id: development>qa, from: development, types: [build], to: qa, capability: qa.test_build, role: build}
+- {id: design>qa, from: design, types: [design-studio.game_design], to: qa, capability: qa.create_test_plan, role: spec}
+- {id: qa>development, from: qa, types: [qa-studio.repair_request, qa_report], to: development, capability: null}
+- {id: development>marketing, from: development, types: [build], to: marketing, capability: null}

@@ -1,0 +1,15 @@
+id: design-ui
+title: Design -> UI
+pipeline: B
+covers: [design>ui]
+studios: [design, ui]
+workflow:
+  name: eco-design-ui
+  nodes:
+    - {id: spec, capability_id: design.create_game_spec, input: {spec: {$fixture: penguin_design.json}}}
+    - {id: ui, capability_id: ui.create_ui_specification, input: {}, input_artifacts: [{node: spec, role: game_spec, artifact_type: game_specification}]}
+    - {id: wire, capability_id: ui.generate_wireframe, input: {}, input_artifacts: [{node: ui, role: ui_spec, artifact_type: ui-studio.ui_spec}]}
+    - {id: uxml, capability_id: ui.generate_ui_toolkit_screen, input: {}, input_artifacts: [{node: ui, role: ui_spec, artifact_type: ui-studio.ui_spec}]}
+checks:
+  - {node: ui, artifact: ui-studio.ui_spec, contains: [play, result, upgrade], why: 기획의 화면 세 개가 UI 명세에 있다}
+  - {node: uxml, artifact: ui-studio.uxml, op: nonempty, why: 실제 UXML 파일이 나왔다}

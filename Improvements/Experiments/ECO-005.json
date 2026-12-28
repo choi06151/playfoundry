@@ -1,0 +1,43 @@
+{
+ "issue_id": "ECO-005",
+ "works_on_copy": true,
+ "linked_tests": [
+  {
+   "test_id": "pipeline:design-development",
+   "before": "failed",
+   "after": "passed",
+   "reason": ""
+  }
+ ],
+ "newly_broken": [],
+ "studio_tests": {
+  "ok": true,
+  "ran": true,
+  "studio": "development",
+  "paths": [
+   "Tests/python"
+  ],
+  "timed_out": false,
+  "summary": "e.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+ },
+ "edits": [
+  {
+   "studio": "development",
+   "file": "src/devstudio/interfaces/corejob.py",
+   "find": "ROLES = {\"spec\": \"game_specification\"",
+   "replace": "ROLES = {\"spec\": \"design-studio.game_design\"",
+   "count": 1
+  },
+  {
+   "studio": "development",
+   "file": "STUDIO_MANIFEST.json",
+   "find": "            \"game_specification\"",
+   "replace": "            \"design-studio.game_design\"",
+   "count": 7
+  }
+ ],
+ "run_id": "20261228-110506-repair-ECO-005",
+ "at": "2026-12-28T02:11:57+00:00",
+ "applied_to_studio": false,
+ "next": "원본에 적용하려면 사용자 승인이 필요하다"
+}

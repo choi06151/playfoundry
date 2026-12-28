@@ -1,0 +1,45 @@
+id: kit-game-marketing
+title: Starter Kit -> Unity 시험 -> 웹 빌드 -> QA 검사 -> 실제 플레이 촬영 -> 하이라이트
+pipeline: E
+covers: [development>marketing, development>qa]
+studios: [development, qa, marketing]
+slow: true
+engine: true
+timeout: 3000                                        # Unity의 첫 import와 WebGL 빌드는 다른 작업과 겹치면 30분을 넘긴다
+note: 게임은 Development의 Starter Kit를 그대로 쓴 것이고 AI가 만든 것이 아니다. 빌드 폴더는 결과물이 아니라 경로 값으로 넘어간다. QA는 파일만 검사하고 게임을 켜 보지는 않는다 (ECO-021)
+cleanup: {development: ["Projects/eco_@RUN@"]}      # Unity 프로젝트는 몇 GB가 된다. 빌드와 영상은 Core의 결과물로 남는다
+workflow:
+  name: eco-kit-game-marketing
+  nodes:
+    - {id: project, capability_id: development.create_from_starter_kit, input: {kit: physics_incremental, project: eco_@RUN@}}
+    - {id: tests, capability_id: development.run_tests, input: {project: eco_@RUN@, mode: PlayMode}}
+    - {id: build, capability_id: development.build_game, input: {project: eco_@RUN@, platform: webgl}}
+    - {id: inspect, capability_id: qa.test_build, input: {platform: webgl}, input_artifacts: [{node: build, role: build, artifact_type: build}]}
+    - {id: where, capability_id: development.get_build_artifact, input: {project: eco_@RUN@, platform: webgl}}
+    - id: capture
+      capability_id: marketing.capture_gameplay
+      input:
+        scenario:
+          capture_id: eco_marble
+          project_id: eco_marble
+          web_build: {$node: where, path: output.folder}
+          duration_seconds: 8
+          viewport: [640, 360]
+          scale: 1
+          settle_seconds: 12
+          actions:
+            - {action: click, x: 300, y: 80, t: 1.0, label: drop_1}
+            - {action: click, x: 340, y: 80, t: 2.5, label: drop_2}
+            - {action: click, x: 320, y: 80, t: 4.0, label: drop_3}
+            - {action: click, x: 280, y: 80, t: 5.5, label: drop_4}
+    - {id: clips, capability_id: marketing.detect_highlights, input: {count: 2, clip_seconds: 2}, input_artifacts: [{node: capture, role: video, artifact_type: marketing-studio.gameplay_recording}]}
+  edges:
+    - {source: project, target: tests}
+    - {source: tests, target: build}
+    - {source: build, target: where}
+checks:
+  - {node: build, artifact: build, op: nonempty, why: 빌드가 결과물로 등록됐다}
+  - {node: inspect, path: output.verdict, op: nonempty, why: QA가 이 빌드를 받아 판정했다}
+  - {node: where, path: output.bytes, op: nonempty, why: 빌드 파일이 있다}
+  - {node: capture, artifact: marketing-studio.gameplay_recording, op: nonempty, why: 실제 플레이 영상이 있다}
+  - {node: clips, path: output.clips, op: nonempty, why: 하이라이트를 찾았다}

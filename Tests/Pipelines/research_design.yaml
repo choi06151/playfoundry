@@ -1,0 +1,18 @@
+id: research-design
+title: Research -> Design
+pipeline: A
+covers: [research>design]
+studios: [research, design]
+note: Design에는 research_data 결과물을 받는 기능이 없다. 조사 결과를 workflow가 입력 값으로 넣는 방식만 가능하다
+workflow:
+  name: eco-research-design
+  nodes:
+    - {id: research, capability_id: research.search_games, input: {q: penguin, page_size: 5}}
+    - {id: evidence, capability_id: design.get_market_evidence, input: {query: penguin physics launch, mechanics: [upgrade]}}
+    - id: spec
+      capability_id: design.create_game_spec
+      input: {spec: {$fixture: penguin_design.json, set: {constraints.market_sample: {$node: research, path: output.studio_result.items}}}}
+checks:
+  - {node: research, path: output.studio_result.items, op: nonempty, why: 실제 검색 결과가 있다}
+  - {node: evidence, path: output, op: nonempty, why: Design이 Research Lab에서 근거를 받았다}
+  - {node: spec, artifact: design-studio.game_design, contains_from: {node: research, path: output.studio_result.items.0.name}, why: 조사한 게임 이름이 기획 문서 안에 있다}

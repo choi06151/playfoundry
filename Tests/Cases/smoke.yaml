@@ -1,0 +1,17 @@
+# 핵심 기능의 최소 실제 실행. AI 호출, 유료 서비스, 게임 엔진을 쓰지 않는다
+- {id: research.search, capability: research.search_games, input: {q: survivor, page_size: 3}, output: studio_result.items}
+- {id: research.analyze_genre, capability: research.analyze_genre, input: {$minimal: true}}
+- {id: design.simulate, capability: design.simulate_growth, input: {spec: {$fixture: penguin_design.json, pick: simulations.growth}}, types: [balance_data]}
+- {id: design.mechanics, capability: design.search_mechanics, input: {query: launch}}
+- {id: world.dungeon, capability: world.generate_dungeon, input: {candidates: 1, level: {level_name: Eco_Smoke, map_type: dungeon, seed: 7, theme: dark_fantasy}}, types: [level_specification]}
+- {id: world.voxel, capability: world.generate_voxel_world, input: {candidates: 1, level: {level_name: Eco_Voxel, map_type: voxel_world, seed: 7, theme: forest}}, types: [voxel_world]}
+- {id: art.sprite, capability: art.generate_sprite, input: {asset: {asset_name: Ember_Knight, asset_type: pixel_character, dimension: 2D}}, types: [sprite_sheet], accept: [Completed, NeedsReview]}
+- {id: audio.sfx, capability: audio.generate_sound_effect, input: {description: 짧고 통통 튀는 발사음, count: 2, reuse_library: false}, types: [audio]}
+- {id: audio.music, capability: audio.generate_music, input: {$minimal: true}, types: [audio]}
+- {id: ui.components, capability: ui.search_ui_components, input: {}}
+- {id: ui.tokens, capability: ui.generate_design_tokens, input: {style: casual}, types: [ui-studio.design_tokens]}
+- {id: development.modules, capability: development.search_framework_modules, input: {}}
+- {id: development.kits, capability: development.list_starter_kits, input: {}}
+- {id: development.knowledge, capability: development.search_development_knowledge, input: {query: physics}}
+- {id: development.engine, capability: development.get_engine_status, input: {}}
+- {id: qa.rules, capability: qa.run_tests, input: {project_id: laser_idle, suites: [property, save]}, types: [qa_report]}
