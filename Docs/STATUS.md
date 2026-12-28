@@ -15,7 +15,7 @@
 | Core 계약 시험 | Design, UI, QA, Marketing 통과. Audio는 45개 중 2개 실패 (ECO-013) |
 | 바로 이어지는 흐름 | Design → UI, Development, Audio, QA |
 | 값을 다시 넣어야 이어지는 흐름 | Research → Design, Development → Marketing(빌드 폴더의 경로를 넘긴다) |
-| 맵, 화면, 소리 → 게임 | Starter Kit 5종 모두에서 넣기, Unity 시험, Windows 빌드, 실행 화면까지 확인. 맵은 3D 액션만 받는다. |
+| 맵, 화면, 소리 → 게임 | Starter Kit 5종 모두에서 넣기, Unity 시험, Windows 빌드, 실행 화면까지 확인. 3D 액션은 Core를 거친 10단계 작업(`game-presentation`)으로도 통과. 맵은 3D 액션만 받는다. |
 | 빈 폴더에 전체 설치 (`setup.ps1`) | 11곳 설치, 공개본에서 스튜디오 자체 시험 통과. GitHub에서 로그인 없이 받아 설치하는 것도 확인. 프로그램이 이미 있는 같은 컴퓨터에서만 했다 |
 | 한국어 요청 → Orchestrator → 스튜디오 4곳 → 파일 83개 | 끝까지 실행. Orchestrator 자신의 판정은 `INCOMPLETE` |
 | Starter Kit 게임: Unity 시험 → 웹 빌드 → QA 검사 → 촬영 → 하이라이트 | Core를 거쳐 끝까지 통과. 영상에서 구슬이 떨어지고 점수가 오르는 것을 눈으로 확인했다. QA는 파일만 검사하고 `WARNING`을 냈다 (ECO-021) |
@@ -30,6 +30,7 @@
 | ECO-005, ECO-019 | Development `4568d7f` | Design의 전체 기획을 바로 받는다. 끝난 빌드를 Core에 등록한다 |
 | ECO-006 | Audio `737941c` | Design의 기획과 소리 요구를 바로 받는다 |
 | ECO-020 | QA `785ec54` | Design의 전체 기획에서 시험할 규칙을 뽑는다 |
+| ECO-022 | UI `83b02d6` | 새 입력 방식만 쓰는 게임에서도 컴파일된다 |
 | 화면, 소리, 맵 받기 | Development | `integrate_ui`, `integrate_audio`, 맵을 받는 키트의 확인. 화면과 소리는 새 모듈 `signals`로 이어진다 |
 
 이 수정으로 필요 없어진 우회 장치(bridge 항목 3개, 환경 변수)는 이 저장소에서 지웠다.
@@ -70,9 +71,8 @@
 
 ## 다음 순서
 
-1. UI Studio 원본에 ECO-022 한 줄 적용 (승인 필요. 공개본에는 들어 있다)
-2. 기획부터 빌드까지 게임 하나를 AI로 끝까지 제작. 예산을 먼저 정한다
-3. Development가 QA의 수정 요청 받기 (ECO-010), QA가 새 게임을 켜 보기 (ECO-021)
-4. World가 기획을 읽게 하기 (ECO-008), 2D 키트가 맵을 받게 하기
-5. 다른 컴퓨터에서 설치해 보기
-6. ECO-002의 Research DB 정리 (승인 필요)
+1. 기획부터 빌드까지 게임 하나를 AI로 끝까지 제작. 예산을 먼저 정한다
+2. Development가 QA의 수정 요청 받기 (ECO-010), QA가 새 게임을 켜 보기 (ECO-021)
+3. World가 기획을 읽게 하기 (ECO-008), 2D 키트가 맵을 받게 하기
+4. 다른 컴퓨터에서 설치해 보기
+5. ECO-002의 Research DB 정리 (승인 필요)

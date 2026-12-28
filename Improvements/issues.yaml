@@ -346,5 +346,6 @@
   estimated_effort: 아주 작음
   regression_risk: 낮음. 옛 입력 방식의 코드는 바뀌지 않는다
   approval_required: true
-  status: Open
+  status: Testing
+  resolution: '2026-12-28에 사용자 승인으로 적용: UI 83b02d6'
   tests: ["pipeline:game-presentation"]

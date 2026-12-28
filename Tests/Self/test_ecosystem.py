@@ -6,6 +6,7 @@ import wave
 from pathlib import Path
 
 import pytest
+import yaml
 
 from ecosystem import actions, analysis, artifacts, audit, benchmarks, cli, harness, issues, report, studios as st
 from ecosystem.util import ROOT, EcoError, run, write_json
@@ -229,3 +230,13 @@ def test_a_repair_stops_when_the_studio_has_changed(tmp_path):
 def test_only_declared_handoffs_count_as_compatible(workspace):
     save(workspace, result("pipeline:kit-game-marketing", level=4, studios=("development", "qa", "marketing"), covers=["development>qa", "development>marketing"]), result("handoff:development>marketing", "failed", studios=("development", "marketing")))
     assert {(p["from"], p["to"]): p["state"] for p in analysis.compatibility()["pairs"]} == {("development", "qa"): "Verified Compatible", ("development", "marketing"): "Partially Compatible"}
+
+
+def test_no_text_in_our_yaml_is_cut_at_a_comma():
+    """{why: 하나, 둘} without quotes is two entries. A sound brief was cut like that, and its whole pipeline failed."""
+    def empty(x, at):
+        if isinstance(x, dict):
+            return [f"{at}.{k}" for k, v in x.items() if v is None and k != "capability"] + [p for k, v in x.items() for p in empty(v, f"{at}.{k}")]
+        return [p for i, v in enumerate(x) for p in empty(v, f"{at}[{i}]")] if isinstance(x, list) else []
+    files = [f for d in ("Tests", "Config", "Benchmarks") for f in (ROOT / d).rglob("*.yaml")]
+    assert files and [p for f in files for p in empty(yaml.safe_load(f.read_text(encoding="utf-8")), f.name)] == []

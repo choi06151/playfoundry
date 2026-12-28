@@ -32,9 +32,9 @@ tools:
   git:     {need: required, winget: Git.Git, why: 저장소 받기}
   uv:      {need: required, winget: astral-sh.uv, why: Python과 패키지 설치}
   python:  {need: required, min: "3.12", winget: Python.Python.3.13, why: Master Orchestrator}
-  node:    {need: feature, min: "22", winget: OpenJS.NodeJS.LTS, why: 시장조사 대시보드, 웹 시험}
+  node:    {need: feature, min: "22", winget: OpenJS.NodeJS.LTS, why: "시장조사 대시보드, 웹 시험"}
   dotnet:  {need: feature, major: 10, winget: Microsoft.DotNet.SDK.10, why: 맵 생성과 QA 시뮬레이션}
   unity:   {need: feature, exact: 6000.3.22f1, changeset: 1c726e1fb402, modules: [webgl], winget: Unity.UnityHub, why: 게임 제작과 빌드}
   blender: {need: feature, min: "5.0", winget: BlenderFoundation.Blender, why: 3D 모델과 애니메이션}
   ffmpeg:  {need: feature, winget: Gyan.FFmpeg, why: 영상과 소리 압축}
-  claude:  {need: feature, winget: Anthropic.ClaudeCode, why: AI 에이전트 (기획, 코드 작성)}
+  claude:  {need: feature, winget: Anthropic.ClaudeCode, why: "AI 에이전트 (기획, 코드 작성)"}

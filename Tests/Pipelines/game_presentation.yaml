@@ -14,7 +14,7 @@ workflow:
     - {id: project, capability_id: development.create_from_starter_kit, input: {kit: action3d, project: eco_@RUN@}}
     - {id: map, capability_id: world.generate_map, input: {candidates: 2, level: {level_name: Eco_Arena, map_type: combat_arena, seed: 12, theme: ancient_ruins}}}
     - {id: screens, capability_id: ui.create_ui_specification, input: {starter_kit: BossRush}}
-    - {id: sounds, capability_id: audio.create_specification, input: {brief: 다크 판타지 보스 러시 액션. 검과 대시, 보스전, engine: unity}}
+    - {id: sounds, capability_id: audio.create_specification, input: {brief: "다크 판타지 보스 러시 액션. 검과 대시, 보스전", engine: unity}}
     - {id: set, capability_id: audio.generate_audio_set, input: {creative_qa: false}, input_artifacts: [{node: sounds, role: spec, artifact_type: audio-studio.audio_specification}], timeout_seconds: 900}
     - {id: level, capability_id: development.integrate_level, input: {project: eco_@RUN@}, input_artifacts: [{node: map, role: level, artifact_type: level_specification}]}
     - {id: ui, capability_id: development.integrate_ui, input: {project: eco_@RUN@}, input_artifacts: [{node: screens, role: ui, artifact_type: ui-studio.ui_spec}]}
@@ -32,5 +32,5 @@ checks:
   - {node: ui, path: output.screens, op: nonempty, why: UI Studio의 화면이 게임 씬에 들어갔다}
   - {node: audio, path: output.sounds, op: nonempty, why: Audio Studio의 소리가 게임에 들어갔다}
   # 이 시험 안의 SignalsPlayTests가 화면이 떠 있고 값이 맞는지, 소리와 음악이 실제로 재생됐는지 확인한다
-  - {node: tests, path: output.failed, op: eq, value: 0, why: 맵, 화면, 소리를 붙인 채로 플레이 시험을 통과했다}
+  - {node: tests, path: output.failed, op: eq, value: 0, why: "맵, 화면, 소리를 붙인 채로 플레이 시험을 통과했다"}
   - {node: build, artifact: build, op: nonempty, why: 빌드가 결과물로 등록됐다}

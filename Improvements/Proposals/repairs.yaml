@@ -1,6 +1,6 @@
 # 수정 제안. `ecosystem repair try <ID>`가 스튜디오의 사본에만 적용하고 연결된 시험을 돌린다. 원본에는 적용하지 않는다.
 # 적용이 끝난 제안은 여기서 지운다. 사본에서 시험한 기록은 Improvements/Experiments에 남는다.
-# 2026-12-28에 사용자 승인으로 적용함: ECO-001, ECO-005, ECO-006, ECO-019, ECO-020
+# 2026-12-28에 사용자 승인으로 적용함: ECO-001, ECO-005, ECO-006, ECO-019, ECO-020, ECO-022
 #
 # - issue_id: ECO-000
 #   edits:
@@ -8,11 +8,4 @@
 #   pipelines:
 #     - {id: 우리 시험 이름, find: 원래 type, replace: 새 type}                                            # 수정에 맞춰 함께 바뀌는 시험 정의
 #   unit: [core, tests/unit]
-- issue_id: ECO-022
-  edits:
-    - studio: ui
-      file: EngineIntegration/Unity/com.uistudio.core/Runtime/UIScreens.cs
-      find: (p.dpad.IsPressed() || p.leftStick.IsPressed())
-      replace: (UnityEngine.InputSystem.InputControlExtensions.IsPressed(p.dpad) || UnityEngine.InputSystem.InputControlExtensions.IsPressed(p.leftStick))
-      count: 1
-  unit: [ui, Tests]
+[]
