@@ -1,11 +1,11 @@
 # PlayFoundry
 
-아이디어를 부으면 게임이 나오는 공장. 시장 조사부터 기획, 그림, 맵, 화면, 소리, Unity 게임 빌드, 시험, 홍보물까지 만드는 **11개 AI 스튜디오를 한 번에 설치하고 이어서 쓰는 작업장**입니다. Windows에서 돌아갑니다.
+아이디어를 부으면 게임이 나오는 공장. 시장 조사부터 기획, 그림, 맵, 화면, 소리, Unity·Unreal 게임 빌드, 시험, 홍보물까지 만드는 **11개 AI 스튜디오를 한 번에 설치하고 이어서 쓰는 작업장**입니다. Windows에서 돌아갑니다.
 
-*PlayFoundry is a Windows workshop of 11 cooperating AI studios that research, design, build, test and promote Unity games. The documentation is in Korean.*
+*PlayFoundry is a Windows workshop of 11 cooperating AI studios that research, design, build, test and promote Unity and Unreal games. The documentation is in Korean.*
 
 - 스튜디오마다 따로 쓸 수도 있고, 결과물을 다음 스튜디오에 넘길 수도 있습니다.
-- 맵, 화면, 소리, 게임 조립과 빌드, 시험은 **AI 비용 없이** 이 컴퓨터에서 돌아갑니다. 기획과 코드 작성 에이전트만 Claude를 씁니다.
+- 맵, 화면, 소리, 게임 조립과 빌드, 시험은 **AI 비용 없이** 이 컴퓨터에서 돌아갑니다. 기획, 코드 작성, 말로 배경 만들기처럼 에이전트가 일하는 것만 Claude를 씁니다.
 - 명령줄, 대시보드, Claude Code(말로 시키기) 가운데 편한 것을 쓰면 됩니다.
 
 ## 1. 설치
@@ -20,7 +20,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\setup.ps1
 ```
 
-git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 새로 엽니다. `setup.ps1`은 빠진 프로그램(Unity, Blender 등)을 물어본 뒤 설치하고, 스튜디오 11곳을 내려받아 준비하고, 사람이 할 일(Unity 라이선스, Claude 로그인)을 끝에 알려 줍니다. 여러 번 실행해도 됩니다.
+git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 새로 엽니다. `setup.ps1`은 빠진 프로그램(Unity, Blender 등)을 물어본 뒤 설치하고, 스튜디오 11곳을 내려받아 준비하고, 사람이 할 일(Unity 라이선스, Claude 로그인)을 끝에 알려 줍니다. 여러 번 실행해도 됩니다. **Unreal은 설치해 주지 않습니다.** 쓰려면 [3번](#3-unreal로-만들기-무료)을 봅니다.
 
 확인: `.\ecosystem.ps1 doctor` (약 1분). 문제로 `Master Orchestrator: Development` 하나만 나오면 정상이고, 이때도 맨 위에는 `ok: False`라고 나옵니다. 자세한 내용과 문제 해결은 [설치 안내](Docs/INSTALL.md)에 있습니다.
 
@@ -67,7 +67,60 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 | `incremental` | 자동 공격과 성장 | | O | O |
 | `physics` | 구슬이 튕기는 물리 증분 | | O | O |
 
-## 3. 내 아이디어로 만들기 (Claude 사용)
+## 3. Unreal로 만들기 (무료)
+
+사실적인 3D 게임이나 배경은 Unreal로 만듭니다. 먼저 직접 준비할 것:
+
+- Epic Games Launcher에서 **Unreal Engine 5.8**
+- Visual Studio 2022(또는 Build Tools)의 **C++를 사용한 게임 개발**
+- 여유 공간: 엔진과 별도로 프로젝트에 약 10GB, 스캔 재질에 약 1~2GB
+
+```powershell
+# 3인칭 전투가 되는 Unreal 프로젝트
+.\studio.ps1 development starterkit create --kit unreal_action3d --project my_ue --title "My Unreal Game"
+
+# 실제 돌과 나무를 스캔한 재질로 만든 배경을 넣는다 (처음에는 내려받느라 더 걸린다)
+.\studio.ps1 development level integrate --project my_ue --level rain_keep --quality scan
+
+.\studio.ps1 development test run --project my_ue
+.\studio.ps1 development build --project my_ue --platform windows
+.\studio.ps1 development engine run --project my_ue --stay-open
+```
+
+![rain_keep 배경: 비 오는 밤의 요새](Docs/images/unreal-rain-keep.jpg)
+
+![snow_keep 배경: 눈 덮인 산 요새](Docs/images/unreal-snow-keep.jpg)
+
+그림은 이렇게 만든 배경을 Unreal에서 실행해 찍은 것입니다. 비와 눈이 내리고, 깃발과 등불이 움직이고, 젖은 바닥에 불빛이 비칩니다. RTX 4060 노트북에서 배경 하나를 만드는 데 내려받기를 빼고 10~15분이 걸렸고, 빌드한 게임은 1280x720에서 초당 48~65장이었습니다. 플레이어와 적은 아직 원기둥 모양의 임시 도형입니다.
+
+들어 있는 배경은 세 가지입니다. `--level`에 이름을 넣습니다.
+
+| 이름 | 장소 |
+|---|---|
+| `rain_keep` | 비 오는 밤의 산속 요새 |
+| `snow_keep` | 눈 덮인 같은 요새 |
+| `chapel_shrine` | 비 온 뒤의 폐허 성당 |
+
+배경은 장소를 적은 **배치 파일**과 분위기를 적은 **테마 파일**(날씨에 젖은 정도, 빛, 카메라의 초점과 색)로 만들어집니다. 두 파일을 새로 쓰면 다른 장소가 됩니다. 쓰는 방법은 `레벨 디자인 생성용 파이프 라인\Docs\Guides\SCENES.md`에 있습니다.
+
+말로 시킬 수도 있습니다. AI가 두 파일을 쓰고, 찍은 화면을 채점해 고치기를 되풀이합니다. **Claude 사용량이 들고** 몇 시간까지 걸릴 수 있습니다.
+
+```powershell
+.\studio.ps1 development scene make --project my_abbey --brief "비 온 뒤의 무너진 수도원, 해 질 녘" --max-usd 5 --background
+```
+
+| | Unity | Unreal |
+|---|:-:|:-:|
+| 뼈대로 시작, 자동 시험, Windows 빌드 | O | O |
+| World 스튜디오의 맵 | O | O |
+| 스캔 재질의 사실적인 배경 | | O |
+| UI·Audio·Art 스튜디오의 결과 넣기 | O | |
+| 기획의 시스템을 에이전트가 코드로 구현 | O | |
+| 웹, Android | O | |
+
+어느 쪽이 맞을지는 기획서로 물어볼 수 있습니다: `.\studio.ps1 development engine recommend --spec <game_spec.json>`
+
+## 4. 내 아이디어로 만들기 (Claude 사용)
 
 여기부터는 Claude 에이전트가 일하므로 사용량이나 비용이 듭니다. `--max-usd`가 상한입니다.
 
@@ -83,9 +136,11 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 .\studio.ps1 development prototype build --spec "..\게임 디자인 파이프라인\Projects\<이름>\Data\game_spec.json" --project my_idea --max-usd 3
 ```
 
+엔진은 기획서를 보고 고르며, `--engine unity`나 `--engine unreal`로 정할 수도 있습니다.
+
 **말로 시키기**: 스튜디오 폴더에서 `claude`를 실행하면 그 스튜디오의 도구와 규칙을 아는 상태로 시작합니다. 예를 들어 `AI 애셋 생성 파이프라인`에서 "픽셀 아트 기사를 만들고 걷기와 공격 동작을 넣어줘"라고 하면 됩니다.
 
-## 4. 무엇을 할 수 있나
+## 5. 무엇을 할 수 있나
 
 `.\studio.ps1 <이름> --help`로 모든 명령을 봅니다. **AI** 칸이 비어 있으면 AI 비용이 없습니다.
 
@@ -93,11 +148,11 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 |---|---|---|:-:|
 | `research` | Steam, 모바일, 중국 시장 자료를 모아 유행과 빈틈을 분석 | `research serve` | |
 | `design` | 후보 비교, 토론, 성장과 경제 시뮬레이션, 기획서 | `design simulate growth --spec Templates/simulations/growth.json` | 기획할 때 |
-| `art` | 2D 그림, 3D 모델, 리깅과 애니메이션, 픽셀 아트, 복셀 | `art assets` | 제작할 때 |
-| `world` | 던전, 아레나, 섬 등의 맵 생성, 길 막힘 검사, 자동 플레이 | `world list templates` | |
+| `art` | 2D 그림, 3D 모델, 리깅과 애니메이션, 픽셀 아트, 복셀. Blender로 만든 기사 예제 | `art assets` | 제작할 때 |
+| `world` | 던전, 아레나, 섬 등의 맵 생성, 길 막힘 검사, 자동 플레이. Unreal용 사실적인 배경 | `world list templates` | |
 | `ui` | HUD, 메뉴, 상점, 결과 화면. 웹 미리보기와 Unity 화면 | `ui serve` | |
 | `audio` | 효과음, 상황에 따라 바뀌는 음악, 환경음, 음성 | `audio serve --port 8761` | |
-| `development` | 게임 조립, 코드 작성, 시험, 성능 측정, Windows·웹·Android 빌드 | `development starterkit list` | 코드 쓸 때 |
+| `development` | Unity·Unreal 게임 조립, 코드 작성, 시험, Windows 빌드. Unity는 성능 측정과 웹·Android도 | `development starterkit list` | 코드나 배경을 AI가 쓸 때 |
 | `qa` | 자동 플레이, 균형 시뮬레이션, 저장 시험, 버그 보고서 | `qa serve` | |
 | `marketing` | 스토어 이미지, 쇼츠와 트레일러, 소개 글 (게시는 하지 않음) | `marketing doctor` | |
 | `core` | 작업 순서, 승인, 비용 상한, 결과물 버전 관리 | `core server start --open` | |
@@ -107,10 +162,12 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 
 **시장 자료는 비어 있습니다.** 직접 모아야 하고, `research job run steam.catalog --wait`(약 5분)부터 시작합니다. 전체 순서는 `시장조사용 파이프라인\Docs\Guides\install-and-run.md` 3번에 있습니다.
 
-## 5. 아직 안 되는 것
+## 6. 아직 안 되는 것
 
 - 한 문장에서 완성된 게임까지 한 번에 가지 않습니다. 단계마다 사람이 고르고 다음 명령을 실행합니다.
-- 만든 맵을 넣을 수 있는 뼈대는 `action3d`뿐입니다.
+- 만든 맵을 넣을 수 있는 뼈대는 `action3d`(Unity)와 `unreal_action3d`(Unreal)뿐입니다.
+- Unreal 게임에는 아직 UI·Audio·Art 스튜디오의 결과를 넣지 못합니다. 플레이어와 적은 임시 도형입니다.
+- 사실적인 배경의 부품은 돌 건물과 자연에 맞춰져 있습니다. 현대 도시나 가구가 있는 실내는 아직 어렵습니다.
 - 게임을 스토어에 올리지 않습니다. 홍보물도 만들기만 합니다.
 - 소리와 재미는 자동 검사를 통과해도 사람이 듣고 해 봐야 합니다.
 - Windows에서만 시험했습니다.
@@ -133,4 +190,4 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 
 ## 라이선스
 
-[MIT](LICENSE). 자유롭게 쓰고, 고치고, 팔 수 있습니다. 만든 게임은 만든 사람의 것입니다. 함께 들어 있는 다른 사람의 폰트, 소리, 코드는 각 폴더에 적힌 라이선스를 따르고, Unity·Blender·AI 모델과 시장 자료 출처의 약관은 따로 지켜야 합니다.
+[MIT](LICENSE). 자유롭게 쓰고, 고치고, 팔 수 있습니다. 만든 게임은 만든 사람의 것입니다. 함께 들어 있는 다른 사람의 폰트, 소리, 코드는 각 폴더에 적힌 라이선스를 따르고, Unity·Unreal·Blender·AI 모델과 시장 자료 출처의 약관은 따로 지켜야 합니다.
