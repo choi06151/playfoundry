@@ -79,9 +79,6 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 # 3인칭 전투가 되는 Unreal 프로젝트
 .\studio.ps1 development starterkit create --kit unreal_action3d --project my_ue --title "My Unreal Game"
 
-# 실제 돌과 나무를 스캔한 재질로 만든 배경을 넣는다 (처음에는 내려받느라 더 걸린다)
-.\studio.ps1 development level integrate --project my_ue --level chapel_shrine --quality scan
-
 .\studio.ps1 development test run --project my_ue
 .\studio.ps1 development build --project my_ue --platform windows
 .\studio.ps1 development engine run --project my_ue --stay-open
@@ -101,11 +98,15 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 
 ![이 과정의 기준을 잡으며 만든 배경: 눈 덮인 산 요새](Docs/images/unreal-snow-keep.jpg)
 
-그림은 품질 기준을 잡으려고 만든 배경을 Unreal에서 실행해 찍은 것입니다. **이 두 배경은 들어 있지 않습니다.** RTX 4060 노트북에서 배경 하나를 만드는 데 내려받기를 빼고 10~15분이 걸렸고, 빌드한 게임은 1280x720에서 초당 48~65장이었습니다. 플레이어와 적은 아직 원기둥 모양의 임시 도형입니다.
+그림은 품질 기준을 잡으려고 만든 배경을 Unreal에서 실행해 찍은 것입니다. **완성된 배경은 하나도 들어 있지 않습니다.** 직접 새로 만듭니다. RTX 4060 노트북에서 배경 하나를 만드는 데 내려받기를 빼고 10~15분이 걸렸고, 빌드한 게임은 1280x720에서 초당 48~65장이었습니다. 플레이어와 적은 아직 원기둥 모양의 임시 도형입니다.
 
 만드는 방법은 두 가지입니다.
 
-**직접 만들기.** 장소를 적은 배치 파일과 분위기를 적은 테마 파일을 씁니다. `레벨 디자인 생성용 파이프 라인` 폴더에서 Claude에게 "이런 배경을 만들어 줘"라고 해도 같은 기준을 따릅니다. 쓰는 방법은 그 폴더의 `Docs\Guides\SCENES.md`에 있고, 형식을 보여 주는 예로 폐허 성당 `chapel_shrine`이 들어 있습니다.
+**직접 만들기.** 장소를 적은 배치 파일과 분위기를 적은 테마 파일을 씁니다. `레벨 디자인 생성용 파이프 라인` 폴더에서 Claude에게 "이런 배경을 만들어 줘"라고 해도 같은 기준을 따릅니다. 쓰는 방법은 그 폴더의 `Docs\Guides\SCENES.md`에, 부품마다 쓰는 법은 `Templates\SceneFormat`의 견본에 있습니다. 배치를 게임 프로젝트의 `Specs\Scenes`에, 테마를 `Specs\Themes`에 두고 넣습니다. 처음에는 재질을 내려받느라 더 걸립니다.
+
+```powershell
+.\studio.ps1 development level integrate --project my_ue --level my_place --quality scan
+```
 
 **말로 시키기.** AI가 두 파일을 쓰고, 찍은 화면을 채점해 고치기를 되풀이합니다. **Claude 사용량이 들고** 몇 시간까지 걸릴 수 있습니다. 반복과 채점 순서는 시험했지만, 진짜 AI로 끝까지 만들어 본 기록은 아직 없습니다.
 
