@@ -80,30 +80,34 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 .\studio.ps1 development starterkit create --kit unreal_action3d --project my_ue --title "My Unreal Game"
 
 # 실제 돌과 나무를 스캔한 재질로 만든 배경을 넣는다 (처음에는 내려받느라 더 걸린다)
-.\studio.ps1 development level integrate --project my_ue --level rain_keep --quality scan
+.\studio.ps1 development level integrate --project my_ue --level chapel_shrine --quality scan
 
 .\studio.ps1 development test run --project my_ue
 .\studio.ps1 development build --project my_ue --platform windows
 .\studio.ps1 development engine run --project my_ue --stay-open
 ```
 
-![rain_keep 배경: 비 오는 밤의 요새](Docs/images/unreal-rain-keep.jpg)
+**원하는 장소를 새로 만드는 것이 기본입니다.** 완성된 배경을 나눠 주는 것이 아니라, 어떤 장소를 주문해도 같은 품질이 나오도록 만드는 과정이 들어 있습니다.
 
-![snow_keep 배경: 눈 덮인 산 요새](Docs/images/unreal-snow-keep.jpg)
-
-그림은 이렇게 만든 배경을 Unreal에서 실행해 찍은 것입니다. 비와 눈이 내리고, 깃발과 등불이 움직이고, 젖은 바닥에 불빛이 비칩니다. RTX 4060 노트북에서 배경 하나를 만드는 데 내려받기를 빼고 10~15분이 걸렸고, 빌드한 게임은 1280x720에서 초당 48~65장이었습니다. 플레이어와 적은 아직 원기둥 모양의 임시 도형입니다.
-
-들어 있는 배경은 세 가지입니다. `--level`에 이름을 넣습니다.
-
-| 이름 | 장소 |
+| 단계 | 품질을 지키는 방법 |
 |---|---|
-| `rain_keep` | 비 오는 밤의 산속 요새 |
-| `snow_keep` | 눈 덮인 같은 요새 |
-| `chapel_shrine` | 비 온 뒤의 폐허 성당 |
+| 계획 | 부품을 놓기 전에 주인공, 빛, 앞·중간·뒤, 이곳의 사연을 먼저 정합니다 |
+| 배치 | 확인된 빛과 카메라 값에서 출발합니다. 버팀벽, 돌 띠, 빗물 자국, 쌓인 눈과 모래, 젖은 바닥을 한 줄로 넣습니다 |
+| 제작 전 검사 | 상자처럼 빈 벽, 시선 둘 곳 없는 화면, 짙은 안개, 뚫린 지평선을 미리 알려 줍니다 |
+| 화면 채점 | Unreal에서 찍은 화면의 밝기와 색을 숫자로 재고, 다른 AI가 출시된 게임과 비교해 8가지를 채점합니다 |
+| 반복 | 가장 크게 해치는 것부터 고치고, 나빠진 판은 버립니다 |
 
-배경은 장소를 적은 **배치 파일**과 분위기를 적은 **테마 파일**(날씨에 젖은 정도, 빛, 카메라의 초점과 색)로 만들어집니다. 두 파일을 새로 쓰면 다른 장소가 됩니다. 쓰는 방법은 `레벨 디자인 생성용 파이프 라인\Docs\Guides\SCENES.md`에 있습니다.
+![이 과정의 기준을 잡으며 만든 배경: 비 오는 밤의 요새](Docs/images/unreal-rain-keep.jpg)
 
-말로 시킬 수도 있습니다. AI가 두 파일을 쓰고, 찍은 화면을 채점해 고치기를 되풀이합니다. **Claude 사용량이 들고** 몇 시간까지 걸릴 수 있습니다.
+![이 과정의 기준을 잡으며 만든 배경: 눈 덮인 산 요새](Docs/images/unreal-snow-keep.jpg)
+
+그림은 품질 기준을 잡으려고 만든 배경을 Unreal에서 실행해 찍은 것입니다. **이 두 배경은 들어 있지 않습니다.** RTX 4060 노트북에서 배경 하나를 만드는 데 내려받기를 빼고 10~15분이 걸렸고, 빌드한 게임은 1280x720에서 초당 48~65장이었습니다. 플레이어와 적은 아직 원기둥 모양의 임시 도형입니다.
+
+만드는 방법은 두 가지입니다.
+
+**직접 만들기.** 장소를 적은 배치 파일과 분위기를 적은 테마 파일을 씁니다. `레벨 디자인 생성용 파이프 라인` 폴더에서 Claude에게 "이런 배경을 만들어 줘"라고 해도 같은 기준을 따릅니다. 쓰는 방법은 그 폴더의 `Docs\Guides\SCENES.md`에 있고, 형식을 보여 주는 예로 폐허 성당 `chapel_shrine`이 들어 있습니다.
+
+**말로 시키기.** AI가 두 파일을 쓰고, 찍은 화면을 채점해 고치기를 되풀이합니다. **Claude 사용량이 들고** 몇 시간까지 걸릴 수 있습니다. 반복과 채점 순서는 시험했지만, 진짜 AI로 끝까지 만들어 본 기록은 아직 없습니다.
 
 ```powershell
 .\studio.ps1 development scene make --project my_abbey --brief "비 온 뒤의 무너진 수도원, 해 질 녘" --max-usd 5 --background
