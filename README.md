@@ -67,6 +67,12 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 | `incremental` | 자동 공격과 성장 | | O | O |
 | `physics` | 구슬이 튕기는 물리 증분 | | O | O |
 
+**스타일라이즈드·카툰 맵 (Unity, 무료).** 문장에 "카툰"이나 "스타일라이즈드"를 넣으면 둥글고 두툼한 돌, 단계가 있는 빛, 외곽선이 있는 맵이 나옵니다. 막힌 곳 검사를 통과한 맵의 겉모습만 바뀌므로 길과 적은 그대로입니다. Unity를 켜지 않아도 미리보기 그림이 같이 나옵니다. 완성된 맵이 아니라 만드는 규칙과 품질 기준이 들어 있습니다(`레벨 디자인 생성용 파이프 라인\Docs\Guides\STYLIZED.md`).
+
+```powershell
+.\studio.ps1 world generate --text "카툰 느낌의 던전, 방 10개, 보스룸"
+```
+
 ## 3. Unreal로 만들기 (무료)
 
 사실적인 3D 게임이나 배경은 Unreal로 만듭니다. 먼저 직접 준비할 것:
@@ -120,6 +126,7 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 | 뼈대로 시작, 자동 시험, Windows 빌드 | O | O |
 | World 스튜디오의 맵 | O | O |
 | 스캔 재질의 사실적인 배경 | | O |
+| 스타일라이즈드·카툰 맵 | O | |
 | UI·Audio·Art 스튜디오의 결과 넣기 | O | |
 | 기획의 시스템을 에이전트가 코드로 구현 | O | |
 | 웹, Android | O | |
@@ -155,7 +162,7 @@ git이 없으면 먼저 `winget install Git.Git`을 실행하고 PowerShell을 �
 | `research` | Steam, 모바일, 중국 시장 자료를 모아 유행과 빈틈을 분석 | `research serve` | |
 | `design` | 후보 비교, 토론, 성장과 경제 시뮬레이션, 기획서 | `design simulate growth --spec Templates/simulations/growth.json` | 기획할 때 |
 | `art` | 2D 그림, 3D 모델, 리깅과 애니메이션, 픽셀 아트, 복셀. Blender로 만든 기사 예제 | `art assets` | 제작할 때 |
-| `world` | 던전, 아레나, 섬 등의 맵 생성, 길 막힘 검사, 자동 플레이. Unreal용 사실적인 배경 | `world list templates` | |
+| `world` | 던전, 아레나, 섬 등의 맵 생성, 길 막힘 검사, 자동 플레이. Unity용 스타일라이즈드·카툰 맵, Unreal용 사실적인 배경 | `world list templates` | |
 | `ui` | HUD, 메뉴, 상점, 결과 화면. 웹 미리보기와 Unity 화면 | `ui serve` | |
 | `audio` | 효과음, 상황에 따라 바뀌는 음악, 환경음, 음성 | `audio serve --port 8761` | |
 | `development` | Unity·Unreal 게임 조립, 코드 작성, 시험, Windows 빌드. Unity는 성능 측정과 웹·Android도 | `development starterkit list` | 코드나 배경을 AI가 쓸 때 |
